@@ -1,5 +1,5 @@
 # Author: Pavlo Nykolyn
-# Last modification date: 30/11/2025
+# Last modification date: 01/12/2025
 
 """
 Defines the EmailSender class. It can be used to dispatch
@@ -8,10 +8,12 @@ server that uses an SMTP server
 """
 
 import requests
+from utility.logging.logger import Logger
 
 class EmailSender :
 
-   def __init__(emailData,
+   def __init__(self,
+                emailData,
                 aLogger=None) :
       """
       ||**ATTRIBUTES**||
@@ -23,17 +25,17 @@ class EmailSender :
 
    def dispatch(self,
                 token) :
-      body = {emailData['receiver']['identifier'] : emailData['receiver']['value'],
-              emailData['subject']['identifier'] : emailData['subject']['value'],
-              emailData['message']['identifier'] : emailData['message']['value']
+      body = {self.emailData['recipient']['identifier'] : self.emailData['recipient']['value'],
+              self.emailData['subject']['identifier'] : self.emailData['subject']['value'],
+              self.emailData['message']['identifier'] : self.emailData['message']['value']
              }
       if token :
-         body[emailData['message']['identifier']] = body[emailData['message']['identifier']].format(token)
-      requests.post(emailData['uri'],
+         body[self.emailData['message']['identifier']] = body[self.emailData['message']['identifier']].format(token)
+      requests.post(self.emailData['uri'],
                     body)
       if self.aLogger :
-         self.aLogger.append('e-mail sent to {}'.format(emailData['receiver']['value']),
+         self.aLogger.append('e-mail sent to {}'.format(self.emailData['recipient']['value']),
                              Logger.prefixes['inf'],
                              f_ts=True,
-                             func_name=ModifiedHandler.on_modified.__qualname__,
+                             func_name=EmailSender.dispatch.__qualname__,
                              module_name=__name__)

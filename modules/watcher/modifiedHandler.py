@@ -1,5 +1,5 @@
 # Author: Pavlo Nykolyn
-# Last modification date: 30/11/2025
+# Last modification date: 01/12/2025
 
 """
 Defines the ModifiedHandler class, that deals with
@@ -66,7 +66,7 @@ class ModifiedHandler(FileSystemEventHandler) :
                                                       bookmarkRef=self.bookmarkRef)
             if extractedContent :
                if self.anEmailSender :
-                  anEmailSender.dispatch(extractedContent)
+                  self.anEmailSender.dispatch(extractedContent)
                if self.aLogger :
                   self.aLogger.append('extracted {} from {}'.format(extractedContent,
                                                                     self.targetPath),

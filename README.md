@@ -52,8 +52,8 @@ Per semplicità, riporto un template di un file di configurazione:
                     "bookmark": \<pattern-da-estrarre\>,
                     "bookmark-reference": \<indice-pattern\>
                    },
-   "email-data" : {"receiver" : {"identifier" : \<identificatore-interno\>,
-                                 "value" : \<valore\>
+   "email-data" : {"recipient" : {"identifier" : \<identificatore-interno\>,
+                                  "value" : \<valore\>
                                 },
                    "subject" : {"identifier" : \<identificatore-interno\>,
                                 "value" : \<valore\>
@@ -71,3 +71,7 @@ Per semplicità, riporto un template di un file di configurazione:
 - _parsed-data_ e _email-data_, se inutilizzati, non devono comparire nella configurazione;
 - _needle_ e _bookmark_ devono essere espressioni regolari; _bookmark-reference_, invece, deve essere un'intero positivo (lo zero è incluso);
 - _identifier_ è l'identificatore della rispettiva chiave nel corpo della POST.
+
+### Diagrammi UML
+
+[Diagramma delle classi](docs/hunin_class_diagram.drawio)
